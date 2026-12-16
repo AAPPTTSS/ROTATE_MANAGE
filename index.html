@@ -807,7 +807,7 @@
   }
 
 function callApi(action, payload = {}) {
-    if (!API_URL || API_URL.includes('วางรหัส_DEPLOYMENT_ของคุณ')) {
+    if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbzmRW3j7mbyuYTSgv8pCGBw2UnD4DZRCzWUBAh745pjsosb1jWZ7E-1GHhqK3nvrBO0HA/exec')) {
       return Promise.reject(new Error('ยังไม่ได้ใส่ลิงก์ Web App URL (/exec) ใน API_URL'));
     }
 
