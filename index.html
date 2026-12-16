@@ -806,28 +806,44 @@
     document.getElementById('loader').style.display = show ? 'flex' : 'none';
   }
 
-  function callApi(action, payload = {}) {
-    if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbzmRW3j7mbyuYTSgv8pCGBw2UnD4DZRCzWUBAh745pjsosb1jWZ7E-1GHhqK3nvrBO0HA/exec')) {
-      return Promise.reject(new Error('กรุณาใส่ลิงก์ Web App URL (/exec) ในตัวแปร API_URL ก่อนใช้งาน'));
+function callApi(action, payload = {}) {
+    if (!API_URL || API_URL.includes('วางรหัส_DEPLOYMENT_ของคุณ')) {
+      return Promise.reject(new Error('ยังไม่ได้ใส่ลิงก์ Web App URL (/exec) ใน API_URL'));
     }
 
     if (action === 'getDashboardData') {
-      return fetch(`${API_URL}?action=getDashboardData`)
-        .then(res => res.json())
+      const url = `${API_URL}${API_URL.includes('?') ? '&' : '?'}action=getDashboardData&_t=${Date.now()}`;
+      return fetch(url, { method: 'GET', redirect: 'follow' })
+        .then(async res => {
+          const text = await res.text();
+          try {
+            return JSON.parse(text);
+          } catch (e) {
+            throw new Error('API ส่งค่ากลับมาไม่ใช่ JSON (อาจยังไม่ได้ตั้ง Who has access เป็น Anyone หรือลิงก์ /exec ไม่ตรงกับชีต)');
+          }
+        })
         .then(json => {
-          if (!json.ok) throw new Error(json.error || 'ดึงข้อมูลไม่สำเร็จ');
+          if (!json.ok) throw new Error(json.error || 'ดึงข้อมูลจากชีตไม่สำเร็จ');
           return json.data;
         });
     }
 
     return fetch(API_URL, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action, payload })
     })
-      .then(res => res.json())
+      .then(async res => {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error('บันทึกไม่สำเร็จ: API ไม่ได้คืนค่า JSON กลับมา');
+        }
+      })
       .then(json => {
-        if (!json.ok) throw new Error(json.error || 'บันทึกข้อมูลไม่สำเร็จ');
+        if (!json.ok) throw new Error(json.error || 'บันทึกข้อมูลลงชีตไม่สำเร็จ');
         return json.data;
       });
   }
@@ -842,7 +858,7 @@
       })
       .catch(err => {
         showLoader(false);
-        alert('เกิดข้อผิดพลาด: ' + err.message);
+        alert('เกิดข้อผิดพลาดเรื่อง API: ' + err.message);
       });
   }
 
