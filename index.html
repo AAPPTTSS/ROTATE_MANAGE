@@ -774,7 +774,7 @@
 
 <script>
   // วางลิงก์ Web App URL (/exec) ของ Google Apps Script ตรงนี้
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzJDuFYVKjasUfjTJmoaBtOlpWoMVFjGrEtZ-XnprxpX-j8rpaugB6e-nTilYA5BQDX-Q/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxtd-lcrSpOUlhaVXtyF94pd-arVNSPPM6IICDUOba1YVyya2r4Yd2D-CEKVGvhGsHldQ/exec';
 
   let appData = {
     accommodations: [],
@@ -807,7 +807,7 @@
   }
 
   function callApi(action, payload = {}) {
-    if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbzJDuFYVKjasUfjTJmoaBtOlpWoMVFjGrEtZ-XnprxpX-j8rpaugB6e-nTilYA5BQDX-Q/exec')) {
+    if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbxtd-lcrSpOUlhaVXtyF94pd-arVNSPPM6IICDUOba1YVyya2r4Yd2D-CEKVGvhGsHldQ/exec')) {
       return Promise.reject(new Error('กรุณาใส่ลิงก์ Web App URL (/exec) ในตัวแปร API_URL ก่อนใช้งาน'));
     }
 
