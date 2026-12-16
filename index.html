@@ -368,7 +368,6 @@
     <button class="nav-btn" onclick="switchMainTab('payment', this)">🧾 แนบสลิปโอนเงิน</button>
   </div>
 
-  <!-- TAB 1 -->
   <div id="tab-home-overview" class="tab-pane active">
     <div class="sec-head">
       <div>
@@ -429,7 +428,6 @@
     </div>
   </div>
 
-  <!-- TAB 2 -->
   <div id="tab-rotation-table" class="tab-pane">
     <div class="sec-head">
       <h2>🏠 ตารางวนเข้า-ออก & มิเตอร์น้ำ-ไฟ</h2>
@@ -447,7 +445,6 @@
     <div class="grid-3" id="room-deposit-cards"></div>
   </div>
 
-  <!-- TAB 3 -->
   <div id="tab-group-expenses" class="tab-pane">
     <div class="sub-pills" style="margin-bottom:24px;">
       <button class="sub-btn active" onclick="switchGroupSubTab('B', this)">กลุ่ม B</button>
@@ -460,7 +457,6 @@
     <div id="sub-H" class="sub-pane"></div>
   </div>
 
-  <!-- TAB 4 -->
   <div id="tab-members-manage" class="tab-pane">
     <div class="sec-head">
       <div>
@@ -543,7 +539,6 @@
     </div>
   </div>
 
-  <!-- TAB 5 -->
   <div id="tab-payment" class="tab-pane">
     <div class="card" style="margin-bottom:28px;">
       <div class="card-top">
@@ -632,7 +627,6 @@
   </div>
 </div>
 
-<!-- Modal ดูรายละเอียดกำหนดการ -->
 <div id="view-schedule-modal" class="modal-backdrop" onclick="if(event.target===this) closeViewScheduleModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -655,7 +649,6 @@
   </div>
 </div>
 
-<!-- Modal เพิ่ม/แก้ไขกำหนดการจ่ายเงิน -->
 <div id="schedule-modal" class="modal-backdrop" onclick="if(event.target===this) closeScheduleModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -708,7 +701,6 @@
   </div>
 </div>
 
-<!-- Modal แก้ไขข้อมูลห้องพัก -->
 <div id="edit-room-modal" class="modal-backdrop" onclick="if(event.target===this) closeRoomModal()">
   <div class="modal-card">
     <div class="modal-head">
@@ -781,8 +773,8 @@
 </div>
 
 <script>
-  // ⚠️ วางลิงก์ Web App URL (/exec) ของ Google Apps Script ตรงนี้
-  const API_URL = 'https://script.google.com/macros/s/วางรหัส_DEPLOYMENT_ของคุณ/exec';
+  // วางลิงก์ Web App URL (/exec) ของ Google Apps Script ตรงนี้
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzJDuFYVKjasUfjTJmoaBtOlpWoMVFjGrEtZ-XnprxpX-j8rpaugB6e-nTilYA5BQDX-Q/exec';
 
   let appData = {
     accommodations: [],
@@ -815,7 +807,7 @@
   }
 
   function callApi(action, payload = {}) {
-    if (API_URL.includes('วางรหัส_DEPLOYMENT_ของคุณ')) {
+    if (!API_URL || API_URL.includes('วางรหัส_DEPLOYMENT_ของคุณ')) {
       return Promise.reject(new Error('กรุณาใส่ลิงก์ Web App URL (/exec) ในตัวแปร API_URL ก่อนใช้งาน'));
     }
 
